@@ -3254,7 +3254,7 @@ function marcarSeccion() {
   let tocado = false;
   map.on('dragstart zoomstart', e => { if (e.hard !== true && map._loaded && document.hasFocus()) tocado = tocado || !!e.originalEvent; });
   window.addEventListener('resize', () => { if (!tocado) setTimeout(encuadrar, 50); });
-  try { let tam = ''; new ResizeObserver(([r]) => { const t = Math.round(r.contentRect.width) + 'x' + Math.round(r.contentRect.height); if (tam && t !== tam && !tocado) setTimeout(encuadrar, 50); tam = t; }).observe($('map')); } catch (e) {}
+  try { let tam = ''; new ResizeObserver(([r]) => { if (!r.contentRect.width || !r.contentRect.height) return; const t = Math.round(r.contentRect.width) + 'x' + Math.round(r.contentRect.height); if (tam && t !== tam && !tocado) setTimeout(encuadrar, 50); tam = t; }).observe($('map')); } catch (e) {}
 }
 })();
 

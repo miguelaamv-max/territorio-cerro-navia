@@ -1,5 +1,5 @@
-// Guarda la app en el teléfono para que abra sin internet. Versión 5b490d2efa58.
-const CACHE = 'territorio-5b490d2efa58'
+// Guarda la app en el teléfono para que abra sin internet. Versión f58fb0e0f012.
+const CACHE = 'territorio-f58fb0e0f012'
 const FUENTES = 'territorio-fuentes'
 const ARCHIVOS = ['./', './mapa-cerro-navia.html', './manifest.webmanifest', './icono-180.png', './icono-192.png', './icono-512.png']
 
@@ -36,9 +36,13 @@ function archivo(req) {
 
 // Las letras: la copia si hay; si no, la red, pero sin esperar más de 3 segundos. Con la red colgada (wifi sin
 // internet) y sin letras guardadas, la hoja de letras frenaba el arranque: así la app abre con la letra del sistema.
+// La hoja de letras ya guardada no se reemplaza: así siempre apunta a archivos de letra que se guardaron junto con ella
+// (Google puede cambiar sus direcciones, y sin red la hoja nueva apuntaría a una letra que no está).
 function fuente(e) {
   const red = fetch(e.request).then(async (r) => {
-    if (r.ok || r.type === 'opaque') await (await caches.open(FUENTES)).put(e.request, r.clone())
+    const c = await caches.open(FUENTES)
+    const hoja = new URL(e.request.url).hostname === 'fonts.googleapis.com'
+    if ((r.ok || r.type === 'opaque') && !(hoja && (await c.match(e.request)))) await c.put(e.request, r.clone())
     return r
   })
   e.waitUntil(red.catch(() => {}))
