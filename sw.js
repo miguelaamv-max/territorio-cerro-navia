@@ -1,5 +1,5 @@
-// Guarda la app en el teléfono para que abra sin internet. Versión 7ab61f7a728d.
-const CACHE = 'territorio-7ab61f7a728d'
+// Guarda la app en el teléfono para que abra sin internet. Versión ac6908b5d56c.
+const CACHE = 'territorio-ac6908b5d56c'
 const FUENTES = 'territorio-fuentes'
 const ARCHIVOS = ['./', './mapa-cerro-navia.html', './manifest.webmanifest', './icono-180.png', './icono-192.png', './icono-512.png']
 
@@ -16,7 +16,9 @@ self.addEventListener('activate', (e) => {
 })
 
 function app(e) {
-  const red = fetch(e.request).then(async (r) => {
+  // Pregunta siempre al servidor (GitHub Pages deja la página 10 minutos en la caché normal): un arreglo
+  // publicado llega en la siguiente apertura con internet.
+  const red = fetch(e.request.url, { cache: 'no-cache' }).then(async (r) => {
     if (!r.ok || r.redirected) throw new Error('respuesta ' + r.status)
     await (await caches.open(CACHE)).put('./', r.clone())
     return r
