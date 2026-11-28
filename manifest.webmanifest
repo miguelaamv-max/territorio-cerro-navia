@@ -1,0 +1,31 @@
+{
+  "name": "Territorio · Cerro Navia",
+  "short_name": "Territorio",
+  "description": "Prototipo con datos de ejemplo: mapa, muro, calendario y equipo de Cerro Navia.",
+  "lang": "es-CL",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a4682",
+  "theme_color": "#0a4682",
+  "icons": [
+    {
+      "src": "icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
