@@ -1,5 +1,5 @@
-// Guarda la app en el teléfono para que abra sin internet. Versión 384d102ef455.
-const CACHE = 'territorio-384d102ef455'
+// Guarda la app en el teléfono para que abra sin internet. Versión 5b490d2efa58.
+const CACHE = 'territorio-5b490d2efa58'
 const FUENTES = 'territorio-fuentes'
 const ARCHIVOS = ['./', './mapa-cerro-navia.html', './manifest.webmanifest', './icono-180.png', './icono-192.png', './icono-512.png']
 
@@ -34,13 +34,16 @@ function archivo(req) {
   return caches.match(req, { ignoreSearch: true }).then((copia) => copia || fetch(req))
 }
 
+// Las letras: la copia si hay; si no, la red, pero sin esperar más de 3 segundos. Con la red colgada (wifi sin
+// internet) y sin letras guardadas, la hoja de letras frenaba el arranque: así la app abre con la letra del sistema.
 function fuente(e) {
   const red = fetch(e.request).then(async (r) => {
     if (r.ok || r.type === 'opaque') await (await caches.open(FUENTES)).put(e.request, r.clone())
     return r
   })
   e.waitUntil(red.catch(() => {}))
-  return caches.open(FUENTES).then((c) => c.match(e.request)).then((copia) => copia || red)
+  const plazo = new Promise((listo) => setTimeout(() => listo(new Response('', { status: 504, statusText: 'Sin red' })), 3000))
+  return caches.open(FUENTES).then((c) => c.match(e.request)).then((copia) => copia || Promise.race([red, plazo]))
 }
 
 self.addEventListener('fetch', (e) => {

@@ -969,7 +969,7 @@ table.data select { background: var(--surface); border: 1px solid var(--line-str
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
 <style>
 :root, :root[data-theme="light"] {
   --bg: #f3f6fa; --surface: #ffffff; --surface-2: #eef2f8; --ink: #1a2333; --ink-2: #47505f; --muted: #5b6472;
@@ -1250,6 +1250,8 @@ body.en-espera #panel { transform: translateX(34px); }
 
 /* Un solo tema, claro: «only light» impide que el navegador oscurezca el mapa por su cuenta. */
 :root, :root[data-theme="light"] { color-scheme: only light; }
+/* iPhone: la letra no crece al girar, y un toque no deja el destello gris (la app ya marca lo tocado). */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 @media (max-height: 500px), (max-width: 900px) {
   /* Tablas anchas: la primera columna queda fija y el borde derecho se sombrea mientras haya más columnas. */
   table.data th:first-child,
@@ -1264,6 +1266,14 @@ body.en-espera #panel { transform: translateX(34px); }
   }
   /* Seguridad: los rótulos del gráfico se leen en el celular. */
   #sdel text { font-size: 17px; }
+  /* «Votos alcanzables» y «Un partido o bloque» caben enteros en el selector (se leía «Votos alcanza»). Hay espacio
+     hasta el botón de capas, también en el iPhone SE; si faltara, el selector se encoge (flex). */
+  #barra label.qm select { max-width: 172px; }
+}
+/* Marcos angostos (iPhone SE de lado): la atribución de las fuentes sube sobre el rótulo «Ejemplo con datos
+   públicos de Cerro Navia», que la tapaba; el zoom sube con ella. */
+@media (max-width: 640px) {
+  .leaflet-control-attribution { margin-bottom: 34px !important; }
 }
 
 </style>
@@ -3244,6 +3254,7 @@ function marcarSeccion() {
   let tocado = false;
   map.on('dragstart zoomstart', e => { if (e.hard !== true && map._loaded && document.hasFocus()) tocado = tocado || !!e.originalEvent; });
   window.addEventListener('resize', () => { if (!tocado) setTimeout(encuadrar, 50); });
+  try { let tam = ''; new ResizeObserver(([r]) => { const t = Math.round(r.contentRect.width) + 'x' + Math.round(r.contentRect.height); if (tam && t !== tam && !tocado) setTimeout(encuadrar, 50); tam = t; }).observe($('map')); } catch (e) {}
 }
 })();
 
