@@ -1,5 +1,5 @@
-// Guarda la app en el teléfono para que abra sin internet. Versión ac6908b5d56c.
-const CACHE = 'territorio-ac6908b5d56c'
+// Guarda la app en el teléfono para que abra sin internet. Versión 384d102ef455.
+const CACHE = 'territorio-384d102ef455'
 const FUENTES = 'territorio-fuentes'
 const ARCHIVOS = ['./', './mapa-cerro-navia.html', './manifest.webmanifest', './icono-180.png', './icono-192.png', './icono-512.png']
 
